@@ -93,6 +93,7 @@ xxh_env = make_wrapper_env(
 simplehash_wrapper_sources = [
     "src/simplehash/rvg_simplehash.cpp",
     "src/simplehash/rvg_simplehash128.cpp",
+    "src/simplehash/rvg_stateful_simplehash.cpp",
 ]
 
 mixdimhash_wrapper_sources = [
@@ -107,7 +108,7 @@ xxh_wrapper_sources = [
 # Scalar and CUDA backend implementations
 base_backend_sources = [
     "src/simplehash/rvg_simplehash_batch_scalar.cpp",
-    "src/simplehash/rvg_simplehash_batch_cuda.cpp",
+    "src/simplehash/rvg_simplehash_batch_cuda.cu",
     "src/simplehash/rvg_simplehash128_batch_scalar.cpp",
     "src/simplehash/rvg_simplehash128_batch_cuda.cpp",
 
