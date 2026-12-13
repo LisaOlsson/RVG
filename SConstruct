@@ -182,5 +182,18 @@ benchmark = env.Program(
 Alias("benchmark", benchmark)
 
 
+# Regression tests
+regression_sources = [
+    "src/tests/regression/regression_test.cpp",
+]
+
+regression = env.Program(
+    target="build/regression/rvg_regression_test",
+    source=regression_sources,
+    LIBS=[rvg_library],
+)
+
+Alias("regression", regression)
+
 # Build both by default.
-Default(rvg_library, benchmark)
+Default(rvg_library, benchmark, regression)
