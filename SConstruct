@@ -4,21 +4,21 @@ variables.Add(EnumVariable(
     "simplehash_backend",
     "SimpleHash public batch backend",
     "scalar",
-    allowed_values=("scalar", "avx2", "cuda"),
+    allowed_values=("scalar", "avx2"),
 ))
 
 variables.Add(EnumVariable(
     "mixdimhash_backend",
     "MixDimHash public batch backend",
     "scalar",
-    allowed_values=("scalar", "avx2", "cuda"),
+    allowed_values=("scalar", "avx2"),
 ))
 
 variables.Add(EnumVariable(
     "xxh_backend",
     "XXH public batch backend",
     "scalar",
-    allowed_values=("scalar", "avx2", "cuda"),
+    allowed_values=("scalar", "avx2"),
 ))
 
 
@@ -54,7 +54,6 @@ else:
 backend_defines = {
     "scalar": None,
     "avx2": "AVX2",
-    "cuda": "CUDA",
 }
 
 
@@ -76,6 +75,10 @@ def make_wrapper_env(prefix, backend):
 simplehash_env = make_wrapper_env(
     "SIMPLEHASH",
     env["simplehash_backend"],
+)
+
+if env["simplehash_backend"] == "avx2":
+    simplehash_env.Append(CPPDEFINES=["RVG_SIMPLEHASH128_BACKEND_AVX2"]
 )
 
 mixdimhash_env = make_wrapper_env(
@@ -108,15 +111,12 @@ xxh_wrapper_sources = [
 # Scalar and CUDA backend implementations
 base_backend_sources = [
     "src/simplehash/rvg_simplehash_batch_scalar.cpp",
-    "src/simplehash/rvg_simplehash_batch_cuda.cu",
     "src/simplehash/rvg_simplehash128_batch_scalar.cpp",
-    "src/simplehash/rvg_simplehash128_batch_cuda.cpp",
+
 
     "src/mixdimhash/rvg_mixdimhash_batch_scalar.cpp",
-    "src/mixdimhash/rvg_mixdimhash_batch_cuda.cpp",
 
     "src/xxh/rvg_xxh_batch_scalar.cpp",
-    "src/xxh/rvg_xxh_batch_cuda.cpp",
 ]
 
 
@@ -130,13 +130,20 @@ avx2_sources = [
     "src/xxh/rvg_xxh_batch_avx2.cpp",
 ]
 
+common_sources = [
+    "src/rvg_accessories.cpp",
+    "src/num_utils.cpp",
+    "src/string_utils.cpp",
+]
+
 avx2_env = env.Clone()
 avx2_env.Append(CXXFLAGS=avx2_flags)
 
 
 # Library objects
 library_objects = (
-    simplehash_env.Object(simplehash_wrapper_sources)
+    env.Object(common_sources)
+    + simplehash_env.Object(simplehash_wrapper_sources)
     + mixdimhash_env.Object(mixdimhash_wrapper_sources)
     + xxh_env.Object(xxh_wrapper_sources)
     + env.Object(base_backend_sources)
@@ -155,8 +162,6 @@ Alias("lib", rvg_library)
 
 # Benchmark
 benchmark_sources = [
-    "src/num_utils.cpp",
-    "src/string_utils.cpp",
     "src/tests/benchmark/main.cpp",
     "src/tests/benchmark/tests.cpp",
 ]
@@ -187,7 +192,14 @@ regression_sources = [
     "src/tests/regression/regression_test.cpp",
 ]
 
-regression = env.Program(
+regression_env = env.Clone()
+
+if env["simplehash_backend"] == "avx2":
+    regression_env.Append(
+        CPPDEFINES=[("RVG_HAS_AVX2", 1)]
+    )
+
+regression = regression_env.Program(
     target="build/regression/rvg_regression_test",
     source=regression_sources,
     LIBS=[rvg_library],
