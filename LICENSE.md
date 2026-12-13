@@ -28,7 +28,7 @@ The licensor grants you an additional copyright license to make changes and new 
 
 ## Patent License
 
-The licensor grants you a patent license for the software that coverspatent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
 
 ## Noncommercial Purposes
 
