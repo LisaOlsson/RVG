@@ -2,6 +2,7 @@
 #include "num_utils.hpp"
 
 #include <algorithm>
+#include <cstdint>
 
 
 namespace rvg::num

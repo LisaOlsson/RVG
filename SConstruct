@@ -1,5 +1,8 @@
 variables = Variables()
 
+variables.Add("CC", "C compiler", None)
+variables.Add("CXX", "C++ compiler", None)
+
 variables.Add(EnumVariable(
     "simplehash_backend",
     "SimpleHash public batch backend",
