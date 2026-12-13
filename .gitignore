@@ -1,0 +1,49 @@
+# Build output
+build/
+bin/
+obj/
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# SCons
+.sconsign.dblite
+.sconsign*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# VS Code local settings
+.vscode/
+
+# CMake, if used later
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.tmp

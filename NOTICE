@@ -1,0 +1,11 @@
+# RVG
+
+Copyright © 2026 Lisa Olsson.
+https://www.bitsbylisa.se
+
+RVG is licensed for noncommercial use under the terms provided in the LICENSE file.
+
+Commercial use requires a separate license from the copyright holder.
+
+This project includes an independent implementation of the xxHash algorithms, originally designed by Yann Collet. The official xxHash project is distributed under the BSD 2-Clause License:
+https://github.com/Cyan4973/xxHash
