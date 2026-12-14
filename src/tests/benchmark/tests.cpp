@@ -60,6 +60,9 @@ namespace rvg::tests
             }
         }
 
+        if (results.empty())
+            throw std::runtime_error("No benchmark results collected");        
+
         for (auto& result : results)
             finalize_result(result);
 

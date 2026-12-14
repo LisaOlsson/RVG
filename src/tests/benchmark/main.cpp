@@ -120,19 +120,16 @@ int main(int argc, char **argv) {
 
             std::string tag;
 
-            // Only parse tag groups that actually contain tags.
-            if(tag_group.size() > 0) {
-                std::vector<std::string> row;
-
-                while(stream >> tag) {
-                    row.push_back(tag);
-                }
-
-                filter_tags.push_back(std::move(row));
-            } else {
-                // If the tag group is empty, default to "all"
-                filter_tags.push_back({"all"});
+            std::vector<std::string> row;
+            while(stream >> tag) {
+               row.push_back(tag);
             }
+
+            // Empty groups select the documented default, even with spaces
+            if(row.empty()) {
+               row.push_back("all");
+            }
+            filter_tags.push_back(std::move(row));
 
  
             br_start = args.find("[", br_end);

@@ -81,7 +81,7 @@ Benchmarks are selected using tags enclosed in square brackets. Tags are case-in
 
 All tags within a bracketed group must match (AND). Multiple bracketed groups select the union of their matches (OR). A benchmark matching more than one group is still executed only once per repetition.
 
-Quote the filter expression to prevent the shell from interpreting square brackets or splitting tags.
+Quote the filter expression to prevent the shell from interpreting square brackets or splitting tags. An empty group (`[]` or `[ ]`) is treated as `[all]`. If the combined filter matches no benchmark cases, the program prints an error and exits with a nonzero status..
 
 ### Available tags
 
